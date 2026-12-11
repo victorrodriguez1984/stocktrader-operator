@@ -60,7 +60,15 @@ metadata:
                 "metricExporter": "otlp",
                 "traceExporter": "otlp"
               },
-              "ingress": false,
+              "ingress": {
+                "enabled": false,
+                "className": "haproxy",
+                "fqdn": "\u003cyour external name\u003e",
+                "https": {
+                  "enabled": false,
+                  "tlsSecretName": "{{ .Release.Name }}-ingress-secrets"
+                }
+              },
               "istio": false,
               "istioEgress": "egressgateway",
               "istioIngress": "ingressgateway",
@@ -407,11 +415,35 @@ spec:
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
               - urn:alm:descriptor:com.tectonic.ui:fieldGroup:global
-          - path: global.ingress
+          - path: global.ingress.enabled
             description: Enable an Ingress for each front-end microservice
             displayName: Enable Ingress
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:global
+          - path: global.ingress.className
+            description: Ingress Class Name
+            displayName: Ingress Class Name
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:text
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:global
+          - path: global.ingress.fqdn
+            description: Ingress Domain External Name
+            displayName: Ingress FQDN
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:text
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:global
+          - path: global.ingress.https.enabled
+            description: Enable full https
+            displayName: Ingress HTTPS Enabled
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:global
+          - path: global.ingress.https.tlsSecretName
+            description: TLS Secret Name for HTTPS
+            displayName: Ingress TLS Secret Name
+            x-descriptors:
+              - urn:alm:descriptor:io.kubernetes:Secret
               - urn:alm:descriptor:com.tectonic.ui:fieldGroup:global
           - path: global.istio
             description: Enable for the OpenShift Service Mesh (Istio)

@@ -21,7 +21,7 @@ spec:
   tls:
     - hosts:
         - {{ .Values.global.ingress.fqdn }}
-      secretName: {{ .Values.global.ingress.https.tlsSecretName }}
+      secretName: {{ tpl .Values.global.ingress.https.tlsSecretName . }}
   {{ end }}
   rules:
   - host: {{ .Values.global.ingress.fqdn }}
@@ -61,7 +61,7 @@ spec:
   tls:
     - hosts:
         - {{ .Values.global.ingress.fqdn }}
-      secretName: {{ .Values.global.ingress.https.tlsSecretName }}
+      secretName: {{ tpl .Values.global.ingress.https.tlsSecretName . }}
   {{ end }}
   rules:
   - host: {{ .Values.global.ingress.fqdn }}
@@ -72,7 +72,6 @@ spec:
         backend:
           service:
             name: {{ .Release.Name }}-broker-service
-            port:
             port:
               {{- if .Values.global.ingress.https.enabled }}
               number: 9443
@@ -107,7 +106,7 @@ spec:
     tls:
       mode: Terminate
       certificateRefs:
-      - name: {{ .Values.global.ingress.https.tlsSecretName }}
+      - name: {{ tpl .Values.global.ingress.https.tlsSecretName . }}
     allowedRoutes:
       namespaces:
         from: All
